@@ -476,11 +476,11 @@
     "number": 384,
     "alpha2": "CI",
     "alpha3": "CIV",
-    "langEN": "C\u00f4te 'Ivoire",
-    "langDE": "C\u00f4te 'Ivoire",
+    "langEN": "C\u00f4te d'Ivoire",
+    "langDE": "C\u00f4te d'Ivoire",
     "langES": "Costa de Marfil",
-    "langFR": "C\u00f4te 'Ivoire",
-    "langIT": "Costa 'Avoire",
+    "langFR": "C\u00f4te d'Ivoire",
+    "langIT": "Costa d'Avorio",
     "tld": ".ci"
   },
   "CK": {
@@ -2559,7 +2559,7 @@
     "langDE": "Vereinigte Staaten von Amerika",
     "langES": "Estados Unidos",
     "langFR": "\u00c9tats-Unis",
-    "langIT": "Stati Uniti 'America",
+    "langIT": "Stati Uniti d'America",
     "tld": ".us"
   },
   "UY": {

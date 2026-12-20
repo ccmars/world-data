@@ -1,53 +1,46 @@
-import pandas as pd
-import argparse
 from html import escape
 
-# Parse command-line arguments
-parser = argparse.ArgumentParser()
-parser.add_argument("version_string")
-args = parser.parse_args()
+from common.config import DATASETS, REPOSITORY_URL
+from common.data import parse_version_string, read_dataset_with_nulls
 
-def csv2html(csv_file_path, html_file_path, key_column, title):
-    df = pd.read_csv(csv_file_path, keep_default_na=False, na_values=['']) # Treat only empty strings as NaN
-    df = df.where(pd.notnull(df), None) # Convert NaNs to None (null)
+LANGUAGE_COLUMN_PREFIX = 'lang'
 
-    # Get the list of languages from the column names
-    languages = [col for col in df.columns if col.startswith('lang')]
 
-    with open(html_file_path, 'w', encoding='utf-8') as file:
-        file.write('<!DOCTYPE html>\n')
-        file.write('<html>\n')
-        file.write('    <head>\n')
-        file.write(f'        <title>{escape(title)}</title>\n')
-        file.write('    </head>\n')
-        file.write('    <body>\n')
-        file.write(f'        <h1>{escape(title)}</h1>\n')
-        file.write(f'        <h2>HTML | {args.version_string}</h2>\n')
-        file.write('        <h2><a href="https://github.com/ccmars/world-data" target="_blank">https://github.com/ccmars/world-data</a></h2>\n\n')
+def build_select(data_frame, key_column, language_column):
+    """Build a <select> of every row, sorted and labeled by one language column."""
+    lines = [f'        <select name="{language_column}">\n']
+    for _, row in data_frame.sort_values(by=language_column).iterrows():
+        lines.append(f'            <option value="{escape(row[key_column])}">{escape(row[language_column])}</option>\n')
+    lines.append('        </select>\n\n')
+    return ''.join(lines)
 
-        for lang in languages:
-            file.write(f'        <select name="{lang}">\n')
-            # Sort the DataFrame by the current language column
-            sorted_df = df.sort_values(by=lang)
-            for index, row in sorted_df.iterrows():
-                file.write(f'            <option value="{escape(row[key_column])}">{escape(row[lang])}</option>\n')
-            file.write('        </select>\n\n')
 
-        file.write('    </body>\n')
-        file.write('</html>\n')
+def build_page(dataset, version_string):
+    data_frame = read_dataset_with_nulls(dataset)
+    language_columns = [column for column in data_frame.columns if column.startswith(LANGUAGE_COLUMN_PREFIX)]
+    selects = ''.join(build_select(data_frame, dataset.key_column, column) for column in language_columns)
+    return (
+        '<!DOCTYPE html>\n'
+        '<html>\n'
+        '    <head>\n'
+        f'        <title>{escape(dataset.title)}</title>\n'
+        '    </head>\n'
+        '    <body>\n'
+        f'        <h1>{escape(dataset.title)}</h1>\n'
+        f'        <h2>HTML | {version_string}</h2>\n'
+        f'        <h2><a href="{REPOSITORY_URL}" target="_blank">{REPOSITORY_URL}</a></h2>\n\n'
+        f'{selects}'
+        '    </body>\n'
+        '</html>\n'
+    )
 
-csv2html('src/data/world_countries.csv',
-    'dist/html/world_countries.html',
-    'alpha2',
-    'World Countries (ISO 3166)'
-)
-csv2html('src/data/world_currencies.csv',
-    'dist/html/world_currencies.html',
-    'alpha3',
-    'World Currencies (ISO 4217)'
-)
-csv2html('src/data/world_languages.csv',
-    'dist/html/world_languages.html',
-    'alpha2',
-    'World Languages (ISO 639)'
-)
+
+def main():
+    version_string = parse_version_string()
+    for dataset in DATASETS:
+        with open(dataset.output_path('html', 'html'), 'w', encoding='utf-8') as file:
+            file.write(build_page(dataset, version_string))
+
+
+if __name__ == '__main__':
+    main()

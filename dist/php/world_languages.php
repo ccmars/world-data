@@ -1,6 +1,6 @@
 <?php
 // World Languages (ISO 639)
-// PHP | v3.0.3 (2026)
+// PHP | v3.0.4 (2027)
 // https://github.com/ccmars/world-data
 $world_languages = [
     "aa" => [

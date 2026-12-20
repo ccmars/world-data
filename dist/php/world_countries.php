@@ -1,6 +1,6 @@
 <?php
 // World Countries (ISO 3166)
-// PHP | v3.0.3 (2026)
+// PHP | v3.0.4 (2027)
 // https://github.com/ccmars/world-data
 $world_countries = [
     "AD" => [
@@ -480,11 +480,11 @@ $world_countries = [
         "number" => "384",
         "alpha2" => "CI",
         "alpha3" => "CIV",
-        "langEN" => "Côte 'Ivoire",
-        "langDE" => "Côte 'Ivoire",
+        "langEN" => "Côte d'Ivoire",
+        "langDE" => "Côte d'Ivoire",
         "langES" => "Costa de Marfil",
-        "langFR" => "Côte 'Ivoire",
-        "langIT" => "Costa 'Avoire",
+        "langFR" => "Côte d'Ivoire",
+        "langIT" => "Costa d'Avorio",
         "tld" => ".ci"
     ],
     "CK" => [
@@ -2563,7 +2563,7 @@ $world_countries = [
         "langDE" => "Vereinigte Staaten von Amerika",
         "langES" => "Estados Unidos",
         "langFR" => "États-Unis",
-        "langIT" => "Stati Uniti 'America",
+        "langIT" => "Stati Uniti d'America",
         "tld" => ".us"
     ],
     "UY" => [

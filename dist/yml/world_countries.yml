@@ -1,5 +1,5 @@
 # World Countries (ISO 3166)
-# YAML | v3.0.3 (2026)
+# YAML | v3.0.4 (2027)
 # https://github.com/ccmars/world-data
 AD:
   alpha2: AD
@@ -434,11 +434,11 @@ CH:
 CI:
   alpha2: CI
   alpha3: CIV
-  langDE: "C\xF4te 'Ivoire"
-  langEN: "C\xF4te 'Ivoire"
+  langDE: "C\xF4te d'Ivoire"
+  langEN: "C\xF4te d'Ivoire"
   langES: Costa de Marfil
-  langFR: "C\xF4te 'Ivoire"
-  langIT: Costa 'Avoire
+  langFR: "C\xF4te d'Ivoire"
+  langIT: Costa d'Avorio
   number: 384
   tld: .ci
 CK:
@@ -2328,7 +2328,7 @@ US:
   langEN: United States of America
   langES: Estados Unidos
   langFR: "\xC9tats-Unis"
-  langIT: Stati Uniti 'America
+  langIT: Stati Uniti d'America
   number: 840
   tld: .us
 UY:

@@ -1,36 +1,22 @@
-import pandas as pd
-import argparse
+from common.config import COUNTRIES, DATASETS, REPOSITORY_URL
+from common.data import parse_version_string, read_dataset_with_nulls
 
-# Parse command-line arguments
-parser = argparse.ArgumentParser()
-parser.add_argument("version_string")
-args = parser.parse_args()
+# Countries lead with their numeric code; the other tables lead with their key column
+INDEX_COLUMN_OVERRIDES = {COUNTRIES.name: 'number'}
 
-def csv2md(csv_file_path, md_file_path, index_col, title):
-    df = pd.read_csv(csv_file_path, index_col=index_col, keep_default_na=False, na_values=['']) # Treat only empty strings as NaN
-    df = df.where(pd.notnull(df), None) # Convert NaNs to None (null)
-    with open(md_file_path, 'w', encoding='utf-8') as file:
-        file.write('# ' + title + "\n")
-        file.write('## Markdown | ' + args.version_string + ' | https://github.com/ccmars/world-data' + "\n")
-        file.write(df.to_markdown())
 
-csv2md(
-    'src/data/world_countries.csv', 
-    'dist/md/world_countries.md', 
-    'number', 
-    'World Countries (ISO 3166)'
-)
+def build_markdown(dataset, version_string):
+    index_column = INDEX_COLUMN_OVERRIDES.get(dataset.name, dataset.key_column)
+    table = read_dataset_with_nulls(dataset, index_column).to_markdown()
+    return f'# {dataset.title}\n## Markdown | {version_string} | {REPOSITORY_URL}\n{table}'
 
-csv2md(
-    'src/data/world_currencies.csv', 
-    'dist/md/world_currencies.md', 
-    'alpha3', 
-    'World Currencies (ISO 4217)'
-)
 
-csv2md(
-    'src/data/world_languages.csv', 
-    'dist/md/world_languages.md', 
-    'alpha2', 
-    'World Languages (ISO 639)'
-)
+def main():
+    version_string = parse_version_string()
+    for dataset in DATASETS:
+        with open(dataset.output_path('md', 'md'), 'w', encoding='utf-8') as file:
+            file.write(build_markdown(dataset, version_string))
+
+
+if __name__ == '__main__':
+    main()

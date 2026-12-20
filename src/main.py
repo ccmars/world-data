@@ -1,16 +1,30 @@
 import os
 import subprocess
+import sys
 
-# Get a list of all Python scripts in the scripts directory
-scripts_dir = 'src/scripts'
-scripts = [os.path.join(scripts_dir, f) for f in os.listdir(scripts_dir) if f.endswith('.py')]
+SCRIPTS_DIRECTORY = 'src/scripts'
+VERSION_STRING = "v3.0.4 (2027)"
 
-processes = []
-version_string = "v3.0.3 (2026)"
 
-# Run each script in a separate process, asynchronously
-for script in scripts:
-    processes.append(subprocess.Popen(["python", script, version_string]))
+def find_conversion_scripts():
+    return sorted(
+        os.path.join(SCRIPTS_DIRECTORY, file_name)
+        for file_name in os.listdir(SCRIPTS_DIRECTORY)
+        if file_name.endswith('.py')
+    )
 
-for process in processes:
-    process.wait()
+
+def main():
+    # Run every script at once, with the same interpreter (and installed packages) as this one
+    processes = {
+        script: subprocess.Popen([sys.executable, script, VERSION_STRING])
+        for script in find_conversion_scripts()
+    }
+    failed_scripts = [script for script, process in processes.items() if process.wait() != 0]
+
+    if failed_scripts:
+        sys.exit('Conversion failed for: ' + ', '.join(failed_scripts))
+
+
+if __name__ == '__main__':
+    main()

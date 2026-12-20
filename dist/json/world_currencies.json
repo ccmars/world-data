@@ -1400,7 +1400,7 @@
     "decimals": 2,
     "langEN": "Zimbabwe Gold",
     "langIT": "Oro dello Zimbabwe",
-    "symbol_decimal": "36",
-    "symbol_hex": "0024"
+    "symbol_decimal": "90;105;71",
+    "symbol_hex": "005A;0069;0047"
   }
 }

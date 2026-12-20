@@ -1,7 +1,7 @@
 <?xml version="1.0" ?>
 <countries>
   <!--World Countries (ISO 3166)-->
-  <!--XML | v3.0.3 (2026)-->
+  <!--XML | v3.0.4 (2027)-->
   <!--https://github.com/ccmars/world-data-->
   <AD>
     <number>20</number>
@@ -480,11 +480,11 @@
     <number>384</number>
     <alpha2>CI</alpha2>
     <alpha3>CIV</alpha3>
-    <langEN>Côte 'Ivoire</langEN>
-    <langDE>Côte 'Ivoire</langDE>
+    <langEN>Côte d'Ivoire</langEN>
+    <langDE>Côte d'Ivoire</langDE>
     <langES>Costa de Marfil</langES>
-    <langFR>Côte 'Ivoire</langFR>
-    <langIT>Costa 'Avoire</langIT>
+    <langFR>Côte d'Ivoire</langFR>
+    <langIT>Costa d'Avorio</langIT>
     <tld>.ci</tld>
   </CI>
   <CK>
@@ -2563,7 +2563,7 @@
     <langDE>Vereinigte Staaten von Amerika</langDE>
     <langES>Estados Unidos</langES>
     <langFR>États-Unis</langFR>
-    <langIT>Stati Uniti 'America</langIT>
+    <langIT>Stati Uniti d'America</langIT>
     <tld>.us</tld>
   </US>
   <UY>

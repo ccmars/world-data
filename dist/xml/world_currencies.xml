@@ -1,7 +1,7 @@
 <?xml version="1.0" ?>
 <currencies>
   <!--World Currencies (ISO 4217)-->
-  <!--XML | v3.0.3 (2026)-->
+  <!--XML | v3.0.4 (2027)-->
   <!--https://github.com/ccmars/world-data-->
   <AED>
     <number>784</number>
@@ -1368,8 +1368,8 @@
     <decimals>0</decimals>
     <langEN>No currency</langEN>
     <langIT>Nessuna valuta</langIT>
-    <symbol_decimal>None</symbol_decimal>
-    <symbol_hex>None</symbol_hex>
+    <symbol_decimal/>
+    <symbol_hex/>
   </XXX>
   <YER>
     <number>886</number>
@@ -1404,7 +1404,7 @@
     <decimals>2</decimals>
     <langEN>Zimbabwe Gold</langEN>
     <langIT>Oro dello Zimbabwe</langIT>
-    <symbol_decimal>36</symbol_decimal>
-    <symbol_hex>0024</symbol_hex>
+    <symbol_decimal>90;105;71</symbol_decimal>
+    <symbol_hex>005A;0069;0047</symbol_hex>
   </ZWG>
 </currencies>

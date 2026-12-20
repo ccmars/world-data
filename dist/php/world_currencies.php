@@ -1,6 +1,6 @@
 <?php
 // World Currencies (ISO 4217)
-// PHP | v3.0.3 (2026)
+// PHP | v3.0.4 (2027)
 // https://github.com/ccmars/world-data
 $world_currencies = [
     "AED" => [
@@ -1404,7 +1404,7 @@ $world_currencies = [
         "decimals" => "2",
         "langEN" => "Zimbabwe Gold",
         "langIT" => "Oro dello Zimbabwe",
-        "symbol_decimal" => "36",
-        "symbol_hex" => "0024"
+        "symbol_decimal" => "90;105;71",
+        "symbol_hex" => "005A;0069;0047"
     ]
 ];

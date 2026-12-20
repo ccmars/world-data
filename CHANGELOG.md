@@ -2,6 +2,27 @@
 
 All notable changes to this project will be documented in this file.
 
+## [v3.0.4 (2027)] - 2026-12-20
+
+### Changes
+- Upgraded generation scripts to `pandas` 3, which is now the minimum version
+- Generation scripts now run with the same Python interpreter as `main.py`
+- Fixed missing values in XML appearing as "None" instead of empty elements
+- Fixed broken SQL output when generating on macOS or Linux
+- PHP output now escapes quotes, backslashes, and dollar signs
+- `main.py` now reports which scripts failed and exits with an error
+- Moved shared settings and CSV loading into `src/scripts/common`
+
+#### Countries
+- Fixed missing "d" in Côte d'Ivoire (English, German, French)
+- Fixed Italian name for Côte d'Ivoire (Costa d'Avorio)
+- Fixed Italian name for United States of America (Stati Uniti d'America)
+
+#### Currencies
+- Changed Zimbabwe Gold symbol from $ to ZiG
+
+---
+
 ## [v3.0.3 (2026)] - 2026-02-02
 
 ### Changes

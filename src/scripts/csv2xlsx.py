@@ -1,40 +1,54 @@
 import pandas as pd
 from openpyxl import load_workbook
+from openpyxl.styles import Alignment, Border, Font, Side
+from openpyxl.utils import get_column_letter
 
-def csv2xlsx(csv_file_path, xlsx_file_path, sheet_name):
-    df = pd.read_csv(csv_file_path, keep_default_na=False, na_values=['']) # Treat only empty strings as NaN
-    df = df.where(pd.notnull(df), None) # Convert NaNs to None (null)
-    df.to_excel(xlsx_file_path, index=False, sheet_name=sheet_name)
+from common.config import DATASETS, REPOSITORY_URL
+from common.data import read_dataset
 
-    book = load_workbook(xlsx_file_path)
-    book.properties.creator = "github.com/ccmars/world-data"
+DOCUMENT_CREATOR = REPOSITORY_URL.removeprefix('https://')
+HEADER_ROW = 1
 
-    worksheet = book[sheet_name]
-    for column in df:
-        max_length = 0
-        column = df[column]
-        if column.dtype != 'object':
+# Matches the header style pandas 2 applied by default; pandas 3 no longer styles headers
+HEADER_FONT = Font(bold=True)
+HEADER_BORDER = Border(left=Side(style='thin'), right=Side(style='thin'), top=Side(style='thin'), bottom=Side(style='thin'))
+HEADER_ALIGNMENT = Alignment(horizontal='center', vertical='top')
+
+
+def style_header_row(worksheet):
+    for cell in worksheet[HEADER_ROW]:
+        cell.font = HEADER_FONT
+        cell.border = HEADER_BORDER
+        cell.alignment = HEADER_ALIGNMENT
+
+
+def size_text_columns(worksheet, data_frame):
+    """Widen each text column to fit its longest value or header."""
+    for column_number, column_name in enumerate(data_frame.columns, start=1):
+        column = data_frame[column_name]
+        if pd.api.types.is_numeric_dtype(column):
             continue
-        max_length = max(column.astype(str).map(len).max(), len(column.name))
-        col_idx = df.columns.get_loc(column.name)
-        worksheet.column_dimensions[chr(col_idx + 65)].width = max_length
+        longest_value = column.dropna().astype(str).map(len).max()
+        worksheet.column_dimensions[get_column_letter(column_number)].width = max(longest_value, len(column_name))
 
-    book.save(xlsx_file_path)
 
-csv2xlsx(
-    'src/data/world_countries.csv', 
-    'dist/xlsx/world_countries.xlsx', 
-    'World Countries (ISO 3166)'
-)
+def write_workbook(dataset):
+    output_path = dataset.output_path('xlsx', 'xlsx')
+    data_frame = read_dataset(dataset)
+    data_frame.to_excel(output_path, index=False, sheet_name=dataset.title) # NaNs are written as empty cells
 
-csv2xlsx(
-    'src/data/world_currencies.csv', 
-    'dist/xlsx/world_currencies.xlsx', 
-    'World Currencies (ISO 4217)'
-)
+    workbook = load_workbook(output_path)
+    workbook.properties.creator = DOCUMENT_CREATOR
+    worksheet = workbook[dataset.title]
+    style_header_row(worksheet)
+    size_text_columns(worksheet, data_frame)
+    workbook.save(output_path)
 
-csv2xlsx(
-    'src/data/world_languages.csv', 
-    'dist/xlsx/world_languages.xlsx', 
-    'World Languages (ISO 639)'
-)
+
+def main():
+    for dataset in DATASETS:
+        write_workbook(dataset)
+
+
+if __name__ == '__main__':
+    main()

@@ -1,5 +1,5 @@
 # World Currencies (ISO 4217)
-## Markdown | v3.0.3 (2026) | https://github.com/ccmars/world-data
+## Markdown | v3.0.4 (2027) | https://github.com/ccmars/world-data
 | alpha3   |   number |   decimals | langEN                                  | langIT                           | symbol_decimal           | symbol_hex               |
 |:---------|---------:|-----------:|:----------------------------------------|:---------------------------------|:-------------------------|:-------------------------|
 | AED      |      784 |          2 | United Arab Emirates dirham             | Dirham degli Emirati Arabi Uniti | 1583;46;1573             | 062F;002E;0625           |
@@ -157,4 +157,4 @@
 | YER      |      886 |          2 | Yemeni rial                             | Rial Yemenita                    | 65020                    | FDFC                     |
 | ZAR      |      710 |          2 | South African rand                      | Rand                             | 82                       | 0052                     |
 | ZMW      |      967 |          2 | Zambian kwacha                          | Kwacha dello Zambia              | 90;36                    | 005A;0024                |
-| ZWG      |      924 |          2 | Zimbabwe Gold                           | Oro dello Zimbabwe               | 36                       | 0024                     |
+| ZWG      |      924 |          2 | Zimbabwe Gold                           | Oro dello Zimbabwe               | 90;105;71                | 005A;0069;0047           |

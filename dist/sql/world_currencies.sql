@@ -1,5 +1,5 @@
 -- World Currencies (ISO 4217)
--- SQL Table | v3.0.3 (2026)
+-- SQL Table | v3.0.4 (2027)
 -- https://github.com/ccmars/world-data
 
 DROP TABLE IF EXISTS `world_currencies`;
@@ -169,7 +169,7 @@ INSERT INTO `world_currencies` (`number`, `alpha3`, `decimals`, `langEN`, `langI
 (886, 'YER', 2, 'Yemeni rial', 'Rial Yemenita', '65020', 'FDFC'),
 (710, 'ZAR', 2, 'South African rand', 'Rand', '82', '0052'),
 (967, 'ZMW', 2, 'Zambian kwacha', 'Kwacha dello Zambia', '90;36', '005A;0024'),
-(924, 'ZWG', 2, 'Zimbabwe Gold', 'Oro dello Zimbabwe', '36', '0024');
+(924, 'ZWG', 2, 'Zimbabwe Gold', 'Oro dello Zimbabwe', '90;105;71', '005A;0069;0047');
 
 ALTER TABLE `world_currencies`
   ADD PRIMARY KEY (`number`),
